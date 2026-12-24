@@ -28,13 +28,17 @@ const cookies = {
   sameSite: 'lax' as const,
   secure: process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL),
 };
+const configuredAppUrl = process.env.APP_URL?.trim();
+const isLocalAppUrl =
+  !configuredAppUrl || /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(configuredAppUrl);
 const appOrigin =
-  process.env.APP_URL?.trim() ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : 'http://localhost:3000');
+  process.env.VERCEL && isLocalAppUrl
+    ? process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : 'http://localhost:3000'
+    : configuredAppUrl || 'http://localhost:3000';
 const google = new OAuth2Client(
   process.env.GOOGLE_CLIENT_ID,
   process.env.GOOGLE_CLIENT_SECRET,
