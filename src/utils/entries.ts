@@ -176,6 +176,7 @@ export interface DashboardStats {
   planned: number;
   avgProgress: number;
   overdueCount: number;
+  attentionCount: number;
 }
 
 export function calculateDashboardStats(entries: JobEntry[], todayIso: string): DashboardStats {
@@ -188,6 +189,7 @@ export function calculateDashboardStats(entries: JobEntry[], todayIso: string): 
       planned: 0,
       avgProgress: 0,
       overdueCount: 0,
+      attentionCount: 0,
     };
   }
   let completed = 0;
@@ -196,16 +198,20 @@ export function calculateDashboardStats(entries: JobEntry[], todayIso: string): 
   let planned = 0;
   let progressSum = 0;
   let overdueCount = 0;
+  const attentionIds = new Set<string>();
 
   for (const entry of entries) {
     progressSum += entry.progress;
     if (entry.status === 'completed') completed += 1;
     else if (entry.status === 'in_progress') inProgress += 1;
-    else if (entry.status === 'blocked') blocked += 1;
-    else planned += 1;
+    else if (entry.status === 'blocked') {
+      blocked += 1;
+      attentionIds.add(entry.id);
+    } else planned += 1;
 
-    if (entry.status !== 'completed' && entry.eta < todayIso) {
+    if (entry.status !== 'completed' && entry.eta && entry.eta < todayIso) {
       overdueCount += 1;
+      attentionIds.add(entry.id);
     }
   }
 
@@ -217,6 +223,7 @@ export function calculateDashboardStats(entries: JobEntry[], todayIso: string): 
     planned,
     avgProgress: Math.round(progressSum / entries.length),
     overdueCount,
+    attentionCount: attentionIds.size,
   };
 }
 

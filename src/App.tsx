@@ -336,10 +336,11 @@ function WorkspaceApp() {
   const entriesByDate = useMemo(() => groupByPlannedDate(filteredEntries), [filteredEntries]);
   const selectedDayEntries = entriesByDate[selectedDate] || [];
 
-  const monthStats = useMemo(() => calculateDashboardStats(entries, todayIso), [entries, todayIso]);
+  const monthStats = useMemo(() => calculateDashboardStats(filteredEntries, todayIso), [filteredEntries, todayIso]);
   const todayCount = useMemo(
-    () => entries.filter((e) => getEffectivePlannedDate(e) === todayIso).length,
-    [entries, todayIso]
+    () =>
+      filteredEntries.filter((e) => !e.backlog && getEffectivePlannedDate(e) === todayIso).length,
+    [filteredEntries, todayIso]
   );
 
   const carryForwardCandidates = useMemo(
@@ -1149,7 +1150,7 @@ function WorkspaceApp() {
               className="grid grid-cols-2 overflow-hidden rounded-xl border border-edge bg-surface sm:grid-cols-4"
             >
               <div className="border-r border-b border-edge px-3.5 py-2.5 sm:border-b-0 sm:px-5 sm:py-3">
-                <p className="text-[11px] font-medium text-secondary sm:text-xs">Logged today</p>
+                <p className="text-[11px] font-medium text-secondary sm:text-xs">Scheduled today</p>
                 <p className="mt-0.5 font-mono text-xl font-semibold tracking-tight text-label tabular-nums sm:text-2xl">
                   {todayCount}
                 </p>
@@ -1173,12 +1174,12 @@ function WorkspaceApp() {
                 <p className="text-[11px] font-medium text-secondary sm:text-xs">Blocked / Overdue</p>
                 <p
                   className={`mt-0.5 font-mono text-xl font-semibold tracking-tight tabular-nums sm:text-2xl ${
-                    monthStats.blocked + monthStats.overdueCount > 0
+                    monthStats.attentionCount > 0
                       ? 'text-label notice'
                       : 'text-label'
                   }`}
                 >
-                  {monthStats.blocked + monthStats.overdueCount}
+                  {monthStats.attentionCount}
                 </p>
               </div>
             </section>

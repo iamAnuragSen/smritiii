@@ -171,7 +171,7 @@ export function MyDayView({
         continue;
       }
       if (groupFilter === 'completed') continue;
-      if (groupFilter === 'today' && planned !== todayIso) continue;
+      if (groupFilter === 'today' && planned > todayIso) continue;
       if (groupFilter === 'overdue' && !(e.eta && e.eta < todayIso)) continue;
       if (groupFilter === 'in_progress' && e.status !== 'in_progress') continue;
       if (groupFilter === 'blocked' && e.status !== 'blocked') continue;

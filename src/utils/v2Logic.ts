@@ -162,9 +162,14 @@ export function calculateMyDayMetrics(
   for (const e of entries) {
     if (e.backlog) continue;
     const planned = getEffectivePlannedDate(e);
-    if (planned === todayIso) todayIds.add(e.id);
-    if (e.status === 'completed' && (e.completedDate === todayIso || (!e.completedDate && planned === todayIso))) {
+    const isCompletedToday =
+      e.status === 'completed' &&
+      (e.completedDate === todayIso || (!e.completedDate && planned === todayIso));
+    if (isCompletedToday) {
       completedTodayIds.add(e.id);
+      todayIds.add(e.id);
+    } else if (e.status !== 'completed' && planned <= todayIso) {
+      todayIds.add(e.id);
     }
     if (e.status === 'in_progress') inProgressIds.add(e.id);
     if (e.status === 'blocked') blockedIds.add(e.id);
