@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 218" fill="none">
+  <title>Daily planner with orbiting clock and pencil</title>
+  <defs>
+    <path id="star" d="M0-19Q2-2 19 0Q2 2 0 19Q-2 2-19 0Q-2-2 0-19"/>
+  </defs>
+  <g stroke="#191a23" stroke-width="1.5">
+    <ellipse cx="204" cy="112" rx="184" ry="51" transform="rotate(-17 204 112)"/>
+    <ellipse cx="204" cy="110" rx="183" ry="53" transform="rotate(13 204 110)"/>
+    <ellipse cx="204" cy="109" rx="155" ry="76" transform="rotate(-8 204 109)" stroke-dasharray="4 7"/>
+  </g>
+  <g fill="#191a23">
+    <use href="#star" transform="translate(100 29) scale(.9)"/>
+    <use href="#star" transform="translate(367 120) scale(.8)"/>
+    <use href="#star" transform="translate(332 155) scale(.45)"/>
+    <circle cx="46" cy="69" r="7"/><circle cx="304" cy="25" r="5"/>
+  </g>
+  <g stroke="#191a23" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="103" cy="179" r="11" fill="#b9ff66"/>
+    <circle cx="372" cy="48" r="8" fill="#b9ff66"/>
+    <g transform="rotate(-10 208 115)">
+      <rect x="145" y="35" width="142" height="161" rx="16" fill="#191a23"/>
+      <rect x="137" y="28" width="142" height="161" rx="16" fill="#fff"/>
+      <path d="M137 72V44Q137 28 153 28H263Q279 28 279 44V72Z" fill="#b9ff66"/>
+      <path d="M166 41V22M194 41V22M222 41V22M250 41V22" stroke-width="7"/>
+      <path d="M192 97H254M192 128H242M192 159H226" stroke-width="5"/>
+      <rect x="155" y="86" width="21" height="21" rx="5" fill="#191a23"/>
+      <rect x="155" y="117" width="21" height="21" rx="5" fill="#191a23"/>
+      <rect x="155" y="148" width="21" height="21" rx="5"/>
+      <path d="M160 96l4 5 8-10M160 127l4 5 8-10" stroke="#b9ff66"/>
+    </g>
+    <g transform="translate(69 119) rotate(13)">
+      <circle r="29" fill="#191a23"/><circle cy="-3" r="27" fill="#fff"/>
+      <path d="M0-21V-3L12 4"/><circle cy="-3" r="3" fill="#191a23"/>
+    </g>
+    <g transform="translate(314 69) rotate(32)">
+      <path d="M-11 5Q-11-4-3-4H3Q11-4 11 5V99L0 121-11 99Z" fill="#b9ff66"/>
+      <path d="M-11 98H11L0 121Z" fill="#fff"/>
+      <path d="M-4 113H4L0 121Z" fill="#191a23"/>
+      <path d="M0 21V97M-11 15H11"/>
+    </g>
+  </g>
+</svg>

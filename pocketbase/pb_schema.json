@@ -1,0 +1,155 @@
+[
+  {
+    "id": "cad_entries_001",
+    "name": "entries",
+    "type": "base",
+    "system": false,
+    "schema": [
+      { "name": "docId", "type": "text", "required": true, "options": { "min": 1, "max": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" } },
+      { "name": "ownerId", "type": "text", "required": true, "options": { "min": 1, "max": 128 } },
+      { "name": "date", "type": "text", "required": true, "options": { "min": 10, "max": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" } },
+      { "name": "usecase", "type": "text", "required": true, "options": { "min": 1, "max": 140 } },
+      { "name": "project", "type": "text", "required": true, "options": { "min": 1, "max": 64 } },
+      { "name": "update", "type": "text", "required": true, "options": { "min": 1, "max": 240 } },
+      { "name": "eta", "type": "text", "required": true, "options": { "min": 10, "max": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" } },
+      { "name": "progress", "type": "number", "required": true, "options": { "min": 0, "max": 100, "onlyInt": true } },
+      { "name": "status", "type": "select", "required": true, "options": { "maxSelect": 1, "values": ["planned", "in_progress", "blocked", "completed"] } },
+      { "name": "priority", "type": "select", "required": false, "options": { "maxSelect": 1, "values": ["critical", "high", "medium", "low"] } },
+      { "name": "plannedDate", "type": "text", "required": false, "options": { "max": 10 } },
+      { "name": "originalLoggedDate", "type": "text", "required": false, "options": { "max": 10 } },
+      { "name": "completedAt", "type": "number", "required": false, "options": {} },
+      { "name": "completedDate", "type": "text", "required": false, "options": { "max": 10 } },
+      { "name": "nextAction", "type": "text", "required": false, "options": { "max": 180 } },
+      { "name": "estimatedMinutes", "type": "number", "required": false, "options": { "min": 0, "max": 2880, "onlyInt": true } },
+      { "name": "remainingMinutes", "type": "number", "required": false, "options": { "min": 0, "max": 2880, "onlyInt": true } },
+      { "name": "businessImpact", "type": "text", "required": false, "options": { "max": 180 } },
+      { "name": "carryForwardCount", "type": "number", "required": false, "options": { "min": 0, "max": 999, "onlyInt": true } },
+      { "name": "lastCarriedForwardAt", "type": "number", "required": false, "options": {} },
+      { "name": "excludeFromCarryForward", "type": "bool", "required": false, "options": {} },
+      { "name": "backlog", "type": "bool", "required": false, "options": {} }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_entries_owner_doc ON entries (ownerId, docId)",
+      "CREATE INDEX idx_entries_owner ON entries (ownerId)"
+    ],
+    "listRule": "@request.auth.id != \"\" && ownerId = @request.auth.id",
+    "viewRule": "@request.auth.id != \"\" && ownerId = @request.auth.id",
+    "createRule": "@request.auth.id != \"\" && @request.data.ownerId = @request.auth.id",
+    "updateRule": "@request.auth.id != \"\" && ownerId = @request.auth.id && @request.data.ownerId = @request.auth.id",
+    "deleteRule": "@request.auth.id != \"\" && ownerId = @request.auth.id"
+  },
+  {
+    "id": "cad_activities_001",
+    "name": "activities",
+    "type": "base",
+    "system": false,
+    "schema": [
+      { "name": "docId", "type": "text", "required": true, "options": { "min": 1, "max": 128 } },
+      { "name": "ownerId", "type": "text", "required": true, "options": { "min": 1, "max": 128 } },
+      { "name": "payload", "type": "json", "required": true, "options": { "maxSize": 10000 } }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_activities_owner_doc ON activities (ownerId, docId)"
+    ],
+    "listRule": "@request.auth.id != \"\" && ownerId = @request.auth.id",
+    "viewRule": "@request.auth.id != \"\" && ownerId = @request.auth.id",
+    "createRule": "@request.auth.id != \"\" && @request.data.ownerId = @request.auth.id",
+    "updateRule": null,
+    "deleteRule": null
+  },
+  {
+    "id": "cad_blockers_001",
+    "name": "blockers",
+    "type": "base",
+    "system": false,
+    "schema": [
+      { "name": "docId", "type": "text", "required": true, "options": { "min": 1, "max": 128 } },
+      { "name": "ownerId", "type": "text", "required": true, "options": { "min": 1, "max": 128 } },
+      { "name": "payload", "type": "json", "required": true, "options": { "maxSize": 20000 } }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_blockers_owner_doc ON blockers (ownerId, docId)"
+    ],
+    "listRule": "@request.auth.id != \"\" && ownerId = @request.auth.id",
+    "viewRule": "@request.auth.id != \"\" && ownerId = @request.auth.id",
+    "createRule": "@request.auth.id != \"\" && @request.data.ownerId = @request.auth.id",
+    "updateRule": "@request.auth.id != \"\" && ownerId = @request.auth.id && @request.data.ownerId = @request.auth.id",
+    "deleteRule": "@request.auth.id != \"\" && ownerId = @request.auth.id"
+  },
+  {
+    "id": "cad_followups_001",
+    "name": "followUps",
+    "type": "base",
+    "system": false,
+    "schema": [
+      { "name": "docId", "type": "text", "required": true, "options": { "min": 1, "max": 128 } },
+      { "name": "ownerId", "type": "text", "required": true, "options": { "min": 1, "max": 128 } },
+      { "name": "payload", "type": "json", "required": true, "options": { "maxSize": 20000 } }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_followups_owner_doc ON followUps (ownerId, docId)"
+    ],
+    "listRule": "@request.auth.id != \"\" && ownerId = @request.auth.id",
+    "viewRule": "@request.auth.id != \"\" && ownerId = @request.auth.id",
+    "createRule": "@request.auth.id != \"\" && @request.data.ownerId = @request.auth.id",
+    "updateRule": "@request.auth.id != \"\" && ownerId = @request.auth.id && @request.data.ownerId = @request.auth.id",
+    "deleteRule": null
+  },
+  {
+    "id": "cad_dailyplans_001",
+    "name": "dailyPlans",
+    "type": "base",
+    "system": false,
+    "schema": [
+      { "name": "docId", "type": "text", "required": true, "options": { "min": 1, "max": 128 } },
+      { "name": "ownerId", "type": "text", "required": true, "options": { "min": 1, "max": 128 } },
+      { "name": "payload", "type": "json", "required": true, "options": { "maxSize": 20000 } }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_dailyplans_owner_doc ON dailyPlans (ownerId, docId)"
+    ],
+    "listRule": "@request.auth.id != \"\" && ownerId = @request.auth.id",
+    "viewRule": "@request.auth.id != \"\" && ownerId = @request.auth.id",
+    "createRule": "@request.auth.id != \"\" && @request.data.ownerId = @request.auth.id",
+    "updateRule": "@request.auth.id != \"\" && ownerId = @request.auth.id && @request.data.ownerId = @request.auth.id",
+    "deleteRule": null
+  },
+  {
+    "id": "cad_dailyreviews_001",
+    "name": "dailyReviews",
+    "type": "base",
+    "system": false,
+    "schema": [
+      { "name": "docId", "type": "text", "required": true, "options": { "min": 1, "max": 128 } },
+      { "name": "ownerId", "type": "text", "required": true, "options": { "min": 1, "max": 128 } },
+      { "name": "payload", "type": "json", "required": true, "options": { "maxSize": 50000 } }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_dailyreviews_owner_doc ON dailyReviews (ownerId, docId)"
+    ],
+    "listRule": "@request.auth.id != \"\" && ownerId = @request.auth.id",
+    "viewRule": "@request.auth.id != \"\" && ownerId = @request.auth.id",
+    "createRule": "@request.auth.id != \"\" && @request.data.ownerId = @request.auth.id",
+    "updateRule": "@request.auth.id != \"\" && ownerId = @request.auth.id && @request.data.ownerId = @request.auth.id",
+    "deleteRule": null
+  },
+  {
+    "id": "cad_preferences_001",
+    "name": "preferences",
+    "type": "base",
+    "system": false,
+    "schema": [
+      { "name": "docId", "type": "text", "required": true, "options": { "min": 1, "max": 64 } },
+      { "name": "ownerId", "type": "text", "required": true, "options": { "min": 1, "max": 128 } },
+      { "name": "payload", "type": "json", "required": true, "options": { "maxSize": 20000 } }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_preferences_owner_doc ON preferences (ownerId, docId)"
+    ],
+    "listRule": "@request.auth.id != \"\" && ownerId = @request.auth.id",
+    "viewRule": "@request.auth.id != \"\" && ownerId = @request.auth.id",
+    "createRule": "@request.auth.id != \"\" && @request.data.ownerId = @request.auth.id",
+    "updateRule": "@request.auth.id != \"\" && ownerId = @request.auth.id && @request.data.ownerId = @request.auth.id",
+    "deleteRule": null
+  }
+]
