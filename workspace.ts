@@ -26,12 +26,19 @@ const duration = 30 * 86400000;
 const cookies = {
   httpOnly: true,
   sameSite: 'lax' as const,
-  secure: process.env.NODE_ENV === 'production',
+  secure: process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL),
 };
+const appOrigin =
+  process.env.APP_URL?.trim() ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : 'http://localhost:3000');
 const google = new OAuth2Client(
   process.env.GOOGLE_CLIENT_ID,
   process.env.GOOGLE_CLIENT_SECRET,
-  new URL('/api/db/callback', process.env.APP_URL || 'http://localhost:3000').href,
+  new URL('/api/db/callback', appOrigin).href,
 );
 
 async function initialize() {
