@@ -1,0 +1,2019 @@
+# PROJECT: CADENCE — EVERYDAY JOB TRACKER
+## PRODUCTIVITY UPGRADE — VERSION 2.0
+
+You are a senior full-stack software engineer, AI integration
+specialist, database architect, and UI/UX designer.
+
+You are working on my EXISTING application called
+"Cadence — Everyday Job Tracker."
+
+Your objective is to enhance the existing application with five
+new productivity features while preserving all current functionality,
+existing data, authentication, synchronization, design language,
+and application architecture.
+
+This is an incremental enhancement to an existing application.
+Do not rebuild the application from scratch.
+
+============================================================
+1. CRITICAL INSTRUCTIONS — PRESERVE EXISTING FUNCTIONALITY
+============================================================
+
+Before implementing anything, inspect the complete existing codebase.
+
+Identify and understand:
+
+- Current technology stack and framework
+- Existing component architecture
+- Existing database structure
+- Existing task data model
+- Existing authentication implementation
+- Existing cloud synchronization
+- Existing local storage and offline behavior
+- Existing API integrations
+- Existing state management
+- Existing routing and navigation
+- Existing design system
+- Existing responsive behavior
+- Existing date and timezone handling
+- Existing task creation and editing logic
+- Existing project management functionality
+- Existing reporting and standup generation logic
+
+Create a checkpoint or backup if supported by the development
+environment before making changes.
+
+Do not assume a particular database, framework, or authentication
+provider. Reuse the existing implementation.
+
+Do not perform destructive database migrations.
+
+Do not delete, reset, overwrite, or recreate existing user data.
+
+Do not replace working components unnecessarily.
+
+Do not change existing business logic unless required for one of
+the new features.
+
+Do not introduce duplicate authentication systems, databases,
+task stores, or project management systems.
+
+Preserve the existing application name and branding.
+
+Keep all existing features fully operational, including:
+
+1. Calendar View
+2. Monthly Calendar
+3. Weekly Calendar
+4. Daily Log
+5. Projects
+6. Standup
+7. Existing 5-point standup brief
+8. Daily, weekly, and monthly reports
+9. Plain text and Markdown report formats
+10. Copy brief functionality
+11. Existing task creation
+12. Existing task editing
+13. Existing task deletion
+14. Existing task search
+15. Existing project filters
+16. Existing status filters
+17. Task progress tracking
+18. Existing quick progress increment
+19. Mark as completed
+20. Existing ETA functionality
+21. Existing dashboard summary metrics
+22. Existing sign-in functionality
+23. Existing phone and desktop synchronization
+24. Existing guest or local mode, if available
+25. All other existing functionality discovered during inspection
+
+All new database fields must be backward compatible.
+
+Existing records without new fields must continue to work without
+errors or mandatory manual updates.
+
+Preserve existing status values and their internal identifiers.
+
+Reuse existing components, utility functions, database services,
+icons, color tokens, and styling conventions wherever possible.
+
+Do not introduce unnecessary dependencies.
+
+============================================================
+2. PRODUCT OBJECTIVE
+============================================================
+
+Transform Cadence into a smart personal productivity and daily
+work management assistant.
+
+The application should help users:
+
+- Decide what to work on today
+- Capture tasks quickly
+- Prioritize important work
+- Remember unfinished activities
+- Manage external dependencies
+- Follow up with stakeholders
+- Maintain a complete work history
+- Prepare professional daily updates
+- Plan the next working day
+
+Implement the following five features:
+
+FEATURE 1: My Day — Smart Dashboard
+FEATURE 2: Smart Task Carry Forward with Activity History
+FEATURE 3: Blocker and Follow-up Management
+FEATURE 4: AI Quick Task Entry
+FEATURE 5: End-of-Day Review and Tomorrow Planning
+
+Complete all five features with functional frontend, persistence,
+validation, error handling, and responsive layouts.
+
+Do not deliver placeholder buttons, mock functionality, fake AI
+responses, or disconnected UI components.
+
+============================================================
+3. NAVIGATION ENHANCEMENT
+============================================================
+
+Enhance the existing navigation while preserving its visual style.
+
+Recommended navigation order:
+
+- My Day
+- Calendar
+- Daily Log
+- Projects
+- Follow-ups
+- Standup
+
+Retain the existing "Log task" button.
+
+Add a compact "Quick Capture" action beside it or within the
+existing action area.
+
+Add an "End Day" action inside the My Day dashboard.
+
+Make My Day the default landing page for new users.
+
+For existing users, preserve their previous landing-page preference
+where available.
+
+Allow users to choose their preferred default landing page.
+
+Remember the selected preference across sessions.
+
+On mobile devices, use a responsive navigation pattern compatible
+with the existing application.
+
+Do not overcrowd the navigation.
+
+============================================================
+FEATURE 1: MY DAY — SMART DASHBOARD
+============================================================
+
+Create a new dashboard called "My Day."
+
+The purpose of this page is to give the user a clear understanding
+of what requires attention today.
+
+------------------------------------------------------------
+1.1 Dashboard Header
+------------------------------------------------------------
+
+Display:
+
+- Dynamic greeting based on local time
+- User's display name when available
+- Current date and day
+- Number of actionable tasks
+- Quick Capture button
+- Add Task button
+- End Day button
+
+Example:
+
+Good morning, Alex!
+Wednesday, 23 December
+
+You have 5 tasks planned today.
+2 tasks need your immediate attention.
+
+Use actual user data.
+
+Do not hardcode names, dates, or task counts.
+
+------------------------------------------------------------
+1.2 Summary Cards
+------------------------------------------------------------
+
+Create compact and responsive summary cards.
+
+Card 1: Today's Tasks
+- Total unique tasks scheduled for today.
+
+Card 2: Completed Today
+- Tasks completed during the current local day.
+
+Card 3: In Progress
+- Active tasks currently being worked on.
+
+Card 4: Blocked
+- Open tasks with unresolved blockers.
+
+Card 5: Overdue
+- Incomplete tasks with ETA before today.
+
+Card 6: Follow-ups Due
+- Pending follow-ups due today or earlier.
+
+Each card should be clickable.
+
+Clicking a card should open or filter the relevant task list.
+
+Use subtle colors and existing application styling.
+
+Define metric calculation rules consistently.
+
+Prevent double counting of carried-forward tasks.
+
+Allow overlapping categories where logically appropriate, but
+count each task only once within an individual metric.
+
+------------------------------------------------------------
+1.3 Today's Top 3 Priorities
+------------------------------------------------------------
+
+Create a dedicated section called "Today's Top 3."
+
+Allow users to:
+
+- Manually pin up to three priority tasks
+- Unpin tasks
+- Rearrange task order
+- Replace a pinned task
+- Mark a priority complete
+- Edit a task directly
+- View task details
+- Accept system-recommended priorities
+
+Provide keyboard-accessible alternatives to drag and drop.
+
+Each priority card should contain:
+
+- Task title
+- Project name
+- Priority
+- Current status
+- Progress percentage
+- ETA
+- Next action
+- Estimated remaining effort, if available
+- Quick completion action
+- Quick update action
+
+Automatically recommend priority tasks based on:
+
+- Overdue status
+- Due date
+- Priority
+- Business impact, if available
+- Unfinished work from previous days
+- Available next actions
+- Dependencies
+
+Use deterministic rules first.
+
+Example priority scoring:
+
+Overdue                           +50
+Due today                         +40
+Due next working day              +25
+Critical priority                 +40
+High priority                     +25
+Medium priority                   +10
+Carried forward                   +10
+Manually pinned                   Always retain
+
+Exclude completed tasks.
+
+Do not recommend an externally blocked task as executable work
+unless it has an actionable follow-up.
+
+Display blocked follow-ups separately when appropriate.
+
+Show a short explanation of why a task was recommended.
+
+Example:
+
+"Recommended because this task is overdue by two days
+and has high priority."
+
+Never overwrite manually selected priorities automatically.
+
+------------------------------------------------------------
+1.4 Smart Daily Recommendations
+------------------------------------------------------------
+
+Create a section called "Suggested Actions."
+
+Examples:
+
+- 2 tasks are overdue.
+- 1 blocker has remained unresolved for 3 days.
+- 3 follow-ups are due today.
+- 2 tasks have been carried forward multiple times.
+- Your planned workload exceeds your available working hours.
+- An important task is due tomorrow.
+
+Each recommendation should provide a relevant action:
+
+- View
+- Update
+- Reschedule
+- Follow up
+- Add next action
+- Mark complete
+- Dismiss
+
+Generate recommendations from actual task data.
+
+This section must work without an AI API.
+
+Optionally provide an "AI Plan My Day" button that uses Gemini
+to suggest an improved execution order.
+
+AI suggestions must be editable and require user confirmation
+before changing task dates, priorities, or other records.
+
+Do not allow AI to silently modify user data.
+
+------------------------------------------------------------
+1.5 Today's Task List
+------------------------------------------------------------
+
+Provide the following task groups:
+
+- Top Priorities
+- Due Today
+- In Progress
+- Carried Forward
+- Waiting for Others
+- Overdue
+- Completed Today
+
+Avoid displaying duplicate task cards within the main list.
+
+Use tags or badges to represent additional categories.
+
+Allow users to:
+
+- Expand and collapse sections
+- Filter by project
+- Filter by priority
+- Filter by status
+- Sort by ETA
+- Sort by priority
+- Sort by progress
+- Search tasks
+
+Reuse existing task cards and editing components wherever possible.
+
+Add optional inline actions:
+
+- Update progress
+- Add update
+- Set next action
+- Change priority
+- Reschedule
+- Mark blocked
+- Mark complete
+- Move to tomorrow
+
+Preserve the existing +25% progress action.
+
+------------------------------------------------------------
+1.6 Daily Workload Indicator
+------------------------------------------------------------
+
+Add an optional workload indicator.
+
+Allow the user to configure available working hours per day.
+
+Default to 8 hours when no preference exists.
+
+Allow an optional remaining effort estimate on tasks.
+
+Example:
+
+Planned workload: 6h 30m / 8h
+Available capacity: 1h 30m
+
+Show:
+
+- Available
+- Fully planned
+- Overloaded
+
+Clearly indicate when tasks have missing estimates.
+
+Do not treat missing estimates as zero effort.
+
+Do not infer actual working time from task progress percentages.
+
+============================================================
+FEATURE 2: SMART TASK CARRY FORWARD WITH ACTIVITY HISTORY
+============================================================
+
+Implement intelligent carry forward for incomplete tasks.
+
+This is a critical feature.
+
+The existing historical task information and daily reports must
+remain accurate.
+
+------------------------------------------------------------
+2.1 Data Model and Historical Integrity
+------------------------------------------------------------
+
+A task should have one stable unique identity throughout its
+lifecycle.
+
+Do not create duplicate task records every time a task is moved
+to another day.
+
+Separate the following concepts:
+
+- Original creation date
+- Original logged date
+- Current planned working date
+- Due date or ETA
+- Completion date
+- Last updated date
+- Daily activity history
+
+Preserve the existing date fields and their original meaning.
+
+If the existing architecture uses a separate daily record model,
+extend it safely using references to the original task.
+
+Maintain a historical record of what happened on each day.
+
+A task that was 40% complete yesterday and becomes 75% complete
+today must still appear as 40% in yesterday's historical activity
+or report snapshot where such history exists.
+
+Do not fabricate historical progress for existing records that
+have no historical information.
+
+------------------------------------------------------------
+2.2 Carry Forward Rules
+------------------------------------------------------------
+
+Identify incomplete tasks from previous working days.
+
+Eligible tasks may include existing equivalents of:
+
+- Planned
+- Active
+- In Progress
+- Blocked
+
+Exclude:
+
+- Completed tasks
+- Deleted tasks
+- Archived tasks
+- Tasks explicitly scheduled in the future
+- Tasks intentionally excluded from carry forward
+
+Provide a morning review notification.
+
+Example:
+
+"You have 4 unfinished tasks from your previous working day."
+
+Available actions:
+
+- Carry all forward
+- Review individually
+- Schedule for another date
+- Keep in backlog
+- Dismiss for today
+
+Allow users to select individual tasks.
+
+For blocked tasks, recommend scheduling a follow-up instead of
+automatically putting them into the active execution list.
+
+------------------------------------------------------------
+2.3 Automatic Carry Forward Settings
+------------------------------------------------------------
+
+Provide configuration options:
+
+- Manual carry forward
+- Ask me every morning
+- Automatic carry forward
+
+Default setting: Ask me every morning.
+
+Allow configuration of:
+
+- Working days
+- Weekend preferences
+- Optional excluded dates and holidays
+- Carry-forward behavior for blocked tasks
+- Morning review time
+
+Use the user's local timezone.
+
+Example:
+
+If a task is unfinished on Friday and Saturday and Sunday are
+non-working days, suggest Monday.
+
+Do not assume everyone works Monday to Friday.
+
+Allow users to override the suggested date.
+
+If the application has no background scheduler, perform the
+automatic check on application startup or resume.
+
+Do not claim that background processing occurred while the
+application was closed unless actually supported.
+
+------------------------------------------------------------
+2.4 Preserve Original ETA
+------------------------------------------------------------
+
+Carrying a task forward must not automatically change its ETA.
+
+Example:
+
+Original ETA: December 20
+Current planned date: December 23
+
+Display:
+
+Overdue by 3 days
+Carried forward 2 times
+
+Allow ETA changes only through an explicit user action.
+
+------------------------------------------------------------
+2.5 Carry Forward Indicators
+------------------------------------------------------------
+
+Display compact badges:
+
+- Carried forward
+- Carried 2 times
+- Overdue by 3 days
+- From yesterday
+
+When a task has been carried forward three or more times,
+display a helpful recommendation:
+
+"This task has been postponed multiple times.
+Consider breaking it into smaller steps, rescheduling it,
+or identifying the blocker."
+
+Provide actions:
+
+- Add next action
+- Reschedule
+- Change priority
+- Mark blocked
+- Move to backlog
+
+------------------------------------------------------------
+2.6 Activity Timeline
+------------------------------------------------------------
+
+Add an expandable "Activity History" section to task details.
+
+Record relevant events:
+
+- Task created
+- Progress changed
+- Status changed
+- Daily update added
+- ETA changed
+- Priority changed
+- Task carried forward
+- Task rescheduled
+- Blocker added
+- Follow-up recorded
+- Blocker resolved
+- Task completed
+- Task reopened
+
+Example:
+
+December 20 — Task created
+December 21 — Progress updated from 20% to 40%
+December 22 — Waiting for customer confirmation
+December 23 — Carried forward to today
+December 23 — Follow-up recorded
+
+Store timestamps and relevant previous and new values.
+
+Display events in reverse chronological order.
+
+Ensure historical information remains available across devices
+when the existing synchronization system supports it.
+
+Prevent duplicate history records caused by retries, application
+refreshes, double clicks, or multiple devices.
+
+Use idempotent operations and transactions where supported.
+
+============================================================
+FEATURE 3: BLOCKER AND FOLLOW-UP MANAGEMENT
+============================================================
+
+Enhance the existing blocked task functionality with structured
+dependency and follow-up management.
+
+------------------------------------------------------------
+3.1 Enhanced Blocked Task Form
+------------------------------------------------------------
+
+When the user selects the existing Blocked status, display an
+expandable additional section.
+
+Fields:
+
+- Blocker title
+- Blocker description
+- Waiting on person or team
+- Organization or department
+- Blocked since
+- Expected resolution date
+- Next follow-up date and time
+- Last follow-up date
+- Follow-up frequency
+- Business impact
+- Next action
+- Escalation date
+- Additional notes
+
+Keep new fields optional where possible.
+
+Support existing blocked tasks that have no structured blocker
+information.
+
+Do not require users to re-enter existing tasks.
+
+Recommended blocker types:
+
+- Customer dependency
+- Internal team dependency
+- Approval pending
+- Technical issue
+- Access required
+- Information required
+- Vendor dependency
+- Other
+
+------------------------------------------------------------
+3.2 Dedicated Follow-ups Page
+------------------------------------------------------------
+
+Create a navigation page called "Follow-ups."
+
+Show summary cards:
+
+- Due Today
+- Overdue
+- Upcoming
+- Waiting for Response
+- Resolved
+
+Group pending items into:
+
+1. Overdue Follow-ups
+2. Due Today
+3. Upcoming Follow-ups
+4. Waiting for Response
+5. No Follow-up Scheduled
+6. Recently Resolved
+
+Each follow-up card should display:
+
+- Task title
+- Project
+- Waiting on
+- Blocker reason
+- Days blocked
+- Last follow-up
+- Next follow-up
+- Current priority
+- Current ETA
+
+Provide actions:
+
+- Record follow-up
+- Draft email
+- Copy message
+- Reschedule follow-up
+- Snooze
+- Mark resolved
+- Open original task
+- Add note
+
+Allow filtering by:
+
+- Project
+- Person or team
+- Blocker category
+- Priority
+- Follow-up date
+- Days blocked
+
+------------------------------------------------------------
+3.3 Follow-up Recording
+------------------------------------------------------------
+
+When a user records a follow-up, open a compact dialog.
+
+Fields:
+
+- Date and time
+- Communication channel
+- Contact person
+- Message or notes
+- Response received
+- Next follow-up date
+- Current blocker status
+
+Communication channels:
+
+- Email
+- Microsoft Teams
+- Slack
+- Phone
+- Meeting
+- WhatsApp
+- Other
+
+Save this information to the activity timeline.
+
+Update the last follow-up timestamp.
+
+Allow scheduling the next follow-up without losing previous
+follow-up records.
+
+Do not mark a follow-up as sent merely because an email draft
+was generated or copied.
+
+------------------------------------------------------------
+3.4 AI Follow-up Message Generator
+------------------------------------------------------------
+
+Add a "Draft Follow-up" button.
+
+Allow the user to choose:
+
+- Friendly reminder
+- Professional follow-up
+- Urgent reminder
+- Escalation request
+- Short Teams message
+- Formal email
+
+Generate a draft using the selected task's relevant information:
+
+- Task title
+- Project
+- Blocker reason
+- Waiting on
+- Previous follow-up notes
+- ETA
+- Requested action
+
+Example output:
+
+Subject: Follow-up on SSO configuration confirmation
+
+Hi [Name],
+
+I am following up regarding the pending confirmation of the
+ACS redirect URL for the SSO configuration.
+
+Could you please share an update on the expected resolution
+timeline? This will help us proceed with the remaining
+implementation activities.
+
+Thank you.
+
+Allow the user to:
+
+- Edit
+- Regenerate
+- Copy
+- Save draft
+
+Never automatically send a message or email.
+
+Do not invent contact names, commitments, dates, or responses.
+
+Provide a template-based fallback when AI is unavailable.
+
+------------------------------------------------------------
+3.5 Blocker Resolution
+------------------------------------------------------------
+
+When the user clicks "Mark resolved":
+
+- Ask for an optional resolution note
+- Record the resolution timestamp
+- Calculate total time blocked
+- Close pending follow-ups associated with that blocker
+- Preserve follow-up history
+- Suggest returning the task to In Progress
+- Allow the user to choose the appropriate next status
+
+Do not automatically mark the original task as completed.
+
+------------------------------------------------------------
+3.6 Reminders and Notifications
+------------------------------------------------------------
+
+Provide an in-app notification center.
+
+Display reminders for:
+
+- Follow-ups due today
+- Overdue follow-ups
+- Long-standing blockers
+- Upcoming escalation dates
+- Tasks approaching ETA
+
+Allow:
+
+- Mark as read
+- Snooze
+- Dismiss
+- Open related task
+
+Avoid duplicate notifications.
+
+Allow optional browser notifications only after explicit user
+permission.
+
+Use background notifications only when the existing application
+architecture genuinely supports them.
+
+Ensure in-app reminders work without browser notification
+permission.
+
+============================================================
+FEATURE 4: AI QUICK TASK ENTRY
+============================================================
+
+Create a fast natural-language task capture experience.
+
+The goal is to allow users to create a task in a few seconds
+without manually completing every form field.
+
+------------------------------------------------------------
+4.1 Quick Capture Interface
+------------------------------------------------------------
+
+Add a "Quick Capture" button accessible from all main pages.
+
+Provide a keyboard shortcut:
+
+Ctrl + K on Windows/Linux
+Cmd + K on macOS
+
+Use an alternative shortcut if the existing application already
+uses this combination.
+
+Do not trigger shortcuts while users are typing in normal inputs
+or editing existing content unless explicitly intended.
+
+Open a lightweight modal or command palette.
+
+Display a large natural-language input.
+
+Placeholder:
+
+"What do you need to work on?"
+
+Example suggestions:
+
+- Prepare the monthly report by Friday.
+- Follow up with the customer tomorrow at 11 AM.
+- Complete API testing today, high priority, 70% done.
+- Review project proposal next Monday, estimated 2 hours.
+
+Provide:
+
+- Text input
+- Optional microphone button
+- Parse task button
+- Manual entry option
+- Cancel button
+
+------------------------------------------------------------
+4.2 AI Task Extraction
+------------------------------------------------------------
+
+Use the existing Gemini integration if available.
+
+Otherwise integrate Gemini securely through an appropriate
+server-side implementation supported by the current project.
+
+Convert natural-language input into structured task information.
+
+Extract:
+
+- Task title or use case
+- Project
+- Task description
+- Current update
+- Planned working date
+- ETA
+- Priority
+- Status
+- Progress percentage
+- Estimated effort
+- Next action
+- Waiting on
+- Blocker information
+- Follow-up date and time
+- Reminder date and time
+
+Example input:
+
+"Follow up with the customer tomorrow at 11 AM regarding the
+SSO configuration under Identity Platform. High priority.
+Currently blocked and 40% completed."
+
+Expected preview:
+
+Task: Follow up on SSO configuration
+Project: Identity Platform
+Priority: High
+Status: Blocked
+Progress: 40%
+Waiting on: Customer
+Follow-up: Tomorrow at 11 AM
+
+Do not invent an ETA when only a follow-up time is specified.
+
+Do not confuse planned date, due date, and reminder date.
+
+------------------------------------------------------------
+4.3 Structured AI Response
+------------------------------------------------------------
+
+Use a validated structured response schema.
+
+Example conceptual response:
+
+{
+  "tasks": [
+    {
+      "title": "Follow up on SSO configuration",
+      "projectId": null,
+      "projectName": "Identity Platform",
+      "description": "",
+      "update": "",
+      "plannedDate": null,
+      "dueDate": null,
+      "priority": "high",
+      "status": "blocked",
+      "progress": 40,
+      "estimatedMinutes": null,
+      "remainingMinutes": null,
+      "nextAction": "Request configuration confirmation",
+      "waitingOn": "Customer",
+      "followUpAt": null,
+      "reminderAt": null,
+      "needsClarification": false,
+      "clarificationQuestions": []
+    }
+  ]
+}
+
+Map the returned structure into the application's actual task
+model and existing status identifiers.
+
+Resolve relative dates using the user’s current local date,
+timezone, and configured working days.
+
+Validate all returned data before saving.
+
+Requirements:
+
+- Progress must be between 0 and 100
+- Dates must be valid
+- Priority must match supported values
+- Status must match existing supported statuses
+- Existing project identifiers must be verified
+- Invalid values must never be persisted
+- Unknown values must remain empty or require confirmation
+- Preserve explicitly entered information
+
+Treat AI output as untrusted structured input.
+
+------------------------------------------------------------
+4.4 Smart Project Matching
+------------------------------------------------------------
+
+Match the task with existing projects.
+
+Example:
+
+"Payment API optimization"
+
+Suggested project:
+
+Payments Core
+
+Use exact matching first, followed by safe approximate matching
+or AI suggestions.
+
+If multiple projects are possible, let the user choose.
+
+Do not silently create duplicate projects.
+
+Offer "Create new project" as an explicit user action.
+
+------------------------------------------------------------
+4.5 Preview Before Saving
+------------------------------------------------------------
+
+After parsing, show an editable preview.
+
+Allow users to modify every extracted field.
+
+Highlight uncertain fields.
+
+Provide:
+
+- Save Task
+- Save and Add Another
+- Edit in Full Form
+- Parse Again
+- Cancel
+
+Never save an AI-generated task without user confirmation.
+
+Use the existing task creation service to ensure synchronization,
+validation, and compatibility with Calendar, Daily Log, Projects,
+and Standup.
+
+------------------------------------------------------------
+4.6 Multiple Task Capture
+------------------------------------------------------------
+
+Support multi-line or multi-task input.
+
+Example:
+
+"Prepare the weekly report by Friday.
+Follow up with the vendor tomorrow.
+Complete API testing today, 80% done."
+
+Generate three separate editable task previews.
+
+Allow users to:
+
+- Select all
+- Deselect individual tasks
+- Edit individual tasks
+- Remove incorrect suggestions
+- Save selected tasks
+
+Prevent duplicate creation on retries and double clicks.
+
+Check for similar existing tasks and display a warning when
+appropriate.
+
+Do not automatically merge records.
+
+------------------------------------------------------------
+4.7 Voice Input
+------------------------------------------------------------
+
+Provide optional speech-to-text functionality using supported
+browser capabilities or an existing secure speech integration.
+
+Requirements:
+
+- Start recording only after an explicit user action
+- Request microphone access only when needed
+- Show a clear recording indicator
+- Allow users to stop recording
+- Display an editable transcript
+- Allow users to review the transcript before AI parsing
+- Do not store raw audio by default
+- Provide a text fallback for unsupported browsers
+
+------------------------------------------------------------
+4.8 Offline and AI Failure Handling
+------------------------------------------------------------
+
+If AI is unavailable, API limits are reached, or network
+connectivity fails:
+
+- Preserve the original user input
+- Display a helpful error message
+- Offer retry
+- Offer manual task creation
+- Pre-fill the manual form with the entered text
+- Use simple local parsing for recognizable dates and
+  percentages where reliable
+
+The regular task creation functionality must continue to work
+without AI.
+
+============================================================
+FEATURE 5: END-OF-DAY REVIEW AND TOMORROW PLANNING
+============================================================
+
+Create an "End Day" workflow that helps users close their working
+day and prepare for the next working day.
+
+This feature must integrate with the existing Standup functionality.
+
+Do not replace the existing 5-point standup brief.
+
+------------------------------------------------------------
+5.1 End Day Entry Point
+------------------------------------------------------------
+
+Add an "End Day" button on My Day.
+
+Allow users to access this workflow at any time.
+
+Provide an optional configurable evening reminder.
+
+Example:
+
+"It's time to review your day and plan tomorrow."
+
+Create a simple five-step review wizard.
+
+Display progress at the top.
+
+Allow users to navigate backward without losing information.
+
+Allow saving an incomplete review as a draft.
+
+------------------------------------------------------------
+STEP 1: Review Today's Work
+------------------------------------------------------------
+
+Display a summary:
+
+- Tasks planned today
+- Tasks completed today
+- Tasks updated today
+- Tasks still in progress
+- Blocked tasks
+- Pending follow-ups
+- Unfinished tasks
+- Planned workload
+- Actual time, only if explicitly tracked
+
+Show each task's progress change for the day when available.
+
+Example:
+
+Payment API optimization
+Morning progress: 50%
+Current progress: 75%
+Progress today: +25 percentage points
+
+Do not estimate historical progress if it was never recorded.
+
+Allow users to:
+
+- Update progress
+- Add a final update
+- Mark complete
+- Correct task status
+- Add missing work
+
+------------------------------------------------------------
+STEP 2: Review Unfinished Tasks
+------------------------------------------------------------
+
+Display incomplete tasks with individual actions:
+
+- Carry forward to next working day
+- Schedule for another date
+- Keep in backlog
+- Mark blocked
+- Mark complete
+- Leave unchanged
+
+Provide bulk selection.
+
+Display the original ETA and any overdue warning.
+
+Suggest a next action for unfinished tasks.
+
+Example:
+
+Task: Complete API validation
+Progress: 75%
+Suggested next action: Run remaining staging tests.
+
+Require user confirmation before applying changes.
+
+Do not change ETA when carrying a task forward unless the user
+explicitly edits it.
+
+------------------------------------------------------------
+STEP 3: Review Blockers and Follow-ups
+------------------------------------------------------------
+
+Display:
+
+- Unresolved blockers
+- Pending customer responses
+- Overdue follow-ups
+- Blockers without a scheduled follow-up
+- Escalations requiring attention
+
+Provide actions:
+
+- Schedule follow-up
+- Record response
+- Draft reminder
+- Mark resolved
+- Add resolution plan
+- Skip for now
+
+------------------------------------------------------------
+STEP 4: Plan Tomorrow
+------------------------------------------------------------
+
+Display the next configured working day.
+
+Allow the user to change the target date.
+
+Include:
+
+- Carried-forward tasks
+- Previously scheduled tasks
+- Tasks approaching ETA
+- Follow-ups due
+- New tasks added during planning
+
+Recommend tomorrow's Top 3 priorities.
+
+Allow users to:
+
+- Select or replace priorities
+- Reorder tasks
+- Add a new task
+- Set priority
+- Add estimated effort
+- Set next action
+- Reschedule tasks
+
+Display tomorrow's workload and available capacity.
+
+Show an overload warning when applicable.
+
+Do not force users to schedule every unfinished task.
+
+------------------------------------------------------------
+STEP 5: Generate End-of-Day Report
+------------------------------------------------------------
+
+Generate a professional editable report based on actual task
+activity and the user's confirmed plan.
+
+Provide the following report formats:
+
+1. Detailed EOD Report
+2. Short Manager Update
+3. Microsoft Teams Message
+4. Email Format
+5. Existing 5-point Standup Format
+
+Example:
+
+DAILY WORK UPDATE
+23 December 2026
+
+Completed Today
+- Completed checkout API validation.
+- Prepared the retention metrics summary.
+
+In Progress
+- SSO configuration integration — 40% complete.
+- Performance optimization — 75% complete.
+
+Blockers
+- Awaiting ACS redirect URL confirmation from the customer.
+
+Follow-ups
+- Customer confirmation scheduled for tomorrow at 11 AM.
+
+Plan for Tomorrow
+- Complete performance regression testing.
+- Follow up on SSO configuration.
+- Finalize retention dashboard review.
+
+Allow users to:
+
+- Edit the generated report
+- Copy as plain text
+- Copy as Markdown
+- Save report
+- Regenerate report
+- Open in existing Standup page
+
+Use a deterministic template-based report generator by default.
+
+Offer an optional AI improvement action:
+
+- Make professional
+- Make concise
+- Improve grammar
+- Summarize for management
+
+AI must preserve factual information.
+
+AI must not invent completed work, results, metrics, dates,
+stakeholders, achievements, or commitments.
+
+Never automatically send an EOD report.
+
+------------------------------------------------------------
+5.2 Final Confirmation
+------------------------------------------------------------
+
+Before completing the review, show a summary of proposed changes.
+
+Example:
+
+- 3 tasks will be carried forward
+- 2 follow-ups will be scheduled
+- 1 task will be rescheduled
+- 3 priorities selected for tomorrow
+- 1 EOD report will be saved
+
+Buttons:
+
+- Confirm and Finish Day
+- Back to Review
+- Save Draft
+- Cancel
+
+Apply changes safely.
+
+Use database transactions or equivalent safe operations where
+supported.
+
+If saving fails:
+
+- Do not silently lose data
+- Preserve the draft
+- Show which operations failed
+- Allow safe retry
+- Prevent duplicate carry-forward events and reports
+
+Finishing the day must not lock the user out of editing tasks.
+
+Allow users to reopen and revise their review.
+
+------------------------------------------------------------
+5.3 Daily Review History
+------------------------------------------------------------
+
+Provide access to previous daily reviews through the existing
+Daily Log or Standup page.
+
+Allow users to view:
+
+- Review date
+- Completed work
+- Pending work
+- Blockers
+- Tomorrow's plan
+- Saved EOD report
+- Review completion timestamp
+
+Preserve historical report snapshots.
+
+Do not silently rewrite previous saved reports after future task
+updates.
+
+Allow explicit report revision with appropriate version history
+where feasible.
+
+============================================================
+4. DATABASE AND DATA MODEL ENHANCEMENTS
+============================================================
+
+Inspect the existing database and adapt the following conceptual
+model to the current architecture.
+
+Do not blindly replace existing tables, collections, or fields.
+
+Reuse existing equivalents whenever available.
+
+------------------------------------------------------------
+4.1 Optional Task Fields
+------------------------------------------------------------
+
+Add optional fields only where needed:
+
+priority:
+  critical | high | medium | low
+
+plannedDate:
+  Local calendar date
+
+originalLoggedDate:
+  Original task log date
+
+completedAt:
+  Completion timestamp
+
+nextAction:
+  String
+
+estimatedMinutes:
+  Positive integer
+
+remainingMinutes:
+  Non-negative integer
+
+businessImpact:
+  Optional string
+
+carryForwardCount:
+  Non-negative integer
+
+lastCarriedForwardAt:
+  Timestamp
+
+excludeFromCarryForward:
+  Boolean
+
+backlog:
+  Boolean or equivalent scheduling state
+
+createdAt:
+  Existing creation timestamp
+
+updatedAt:
+  Existing update timestamp
+
+Use sensible defaults for legacy tasks.
+
+Do not assign artificial historical timestamps.
+
+Store day-specific priority selections separately from the
+global task priority when necessary.
+
+------------------------------------------------------------
+4.2 Task Activity Records
+------------------------------------------------------------
+
+Create or extend a task activity history structure.
+
+Conceptual fields:
+
+- id
+- taskId
+- userId or existing owner identifier
+- eventType
+- previousValue
+- newValue
+- note
+- activityDate
+- createdAt
+- operationId
+
+Use appropriate indexes for task and date-based retrieval.
+
+------------------------------------------------------------
+4.3 Blocker Records
+------------------------------------------------------------
+
+Conceptual fields:
+
+- id
+- taskId
+- ownerId
+- blockerType
+- description
+- waitingOn
+- blockedSince
+- expectedResolutionDate
+- nextFollowUpAt
+- lastFollowUpAt
+- escalationDate
+- status
+- resolvedAt
+- resolutionNote
+
+Support multiple historical blockers per task.
+
+------------------------------------------------------------
+4.4 Follow-up Records
+------------------------------------------------------------
+
+Conceptual fields:
+
+- id
+- blockerId
+- taskId
+- ownerId
+- contact
+- channel
+- scheduledAt
+- recordedAt
+- notes
+- response
+- status
+- nextFollowUpAt
+
+------------------------------------------------------------
+4.5 Daily Plans
+------------------------------------------------------------
+
+Conceptual fields:
+
+- id
+- ownerId
+- localDate
+- orderedPriorityTaskIds
+- availableWorkingMinutes
+- plannedTaskIds
+- createdAt
+- updatedAt
+
+------------------------------------------------------------
+4.6 Daily Review Records
+------------------------------------------------------------
+
+Conceptual fields:
+
+- id
+- ownerId
+- reviewDate
+- timezone
+- taskSnapshots
+- completedTaskIds
+- unfinishedTaskIds
+- blockerSummary
+- carryForwardSelections
+- nextWorkingDate
+- nextDayPriorities
+- reportContent
+- reportFormat
+- reviewStatus
+- createdAt
+- completedAt
+- updatedAt
+
+------------------------------------------------------------
+4.7 User Preferences
+------------------------------------------------------------
+
+Conceptual fields:
+
+- defaultLandingPage
+- timezone
+- workingDays
+- availableWorkingHours
+- excludedDates
+- carryForwardMode
+- morningReviewTime
+- eveningReviewTime
+- notificationPreferences
+- AIEnabled
+
+Use the application's existing user preferences system if present.
+
+============================================================
+5. UI/UX AND DESIGN REQUIREMENTS
+============================================================
+
+Maintain the existing application's visual identity.
+
+Reuse:
+
+- Existing color palette
+- Existing typography
+- Existing icon library
+- Existing card styling
+- Existing button styling
+- Existing spacing conventions
+- Existing border radius
+- Existing navigation styling
+- Existing light or dark theme support
+- Existing form controls
+
+The new features should appear as a natural extension of the
+current application.
+
+Do not redesign the entire website.
+
+Avoid excessive gradients, large decorative elements, unnecessary
+animations, and oversized cards.
+
+Prioritize information density, clarity, and ease of daily use.
+
+Suggested My Day desktop layout:
+
+----------------------------------------------------------
+Header: Greeting | Date | Quick Capture | Add Task | End Day
+----------------------------------------------------------
+Today's Tasks | Completed | In Progress | Blocked | Overdue
+----------------------------------------------------------
+Today's Top 3 Priorities    | Suggested Actions
+                            | Follow-ups Due
+----------------------------------------------------------
+Today's Task List           | Upcoming Deadlines
+                            | Daily Workload
+----------------------------------------------------------
+Completed Today
+----------------------------------------------------------
+
+On mobile:
+
+- Stack sections vertically
+- Keep priority tasks easy to access
+- Use compact summary cards
+- Keep Quick Capture easily accessible
+- Use responsive dialogs or bottom sheets
+- Prevent horizontal page overflow
+- Maintain comfortable touch targets
+- Avoid tiny action buttons
+
+Provide appropriate states for:
+
+- Loading
+- Empty data
+- New user
+- No tasks today
+- No pending follow-ups
+- AI unavailable
+- Offline mode
+- Synchronization failure
+- Saving
+- Successful action
+- Validation error
+
+Provide accessible labels, keyboard navigation, visible focus
+states, and meaningful screen reader descriptions.
+
+Do not communicate important status using color alone.
+
+============================================================
+6. AI INTEGRATION AND SECURITY REQUIREMENTS
+============================================================
+
+Use Gemini for the following optional capabilities:
+
+- Natural-language task extraction
+- Daily task recommendations
+- Follow-up drafting
+- EOD report refinement
+
+Use the existing AI integration if available.
+
+If a new integration is required:
+
+- Use the currently supported Google Gen AI SDK.
+- Use a configurable supported Gemini model.
+- Keep API credentials on the server.
+- Use environment variables or managed secrets.
+- Never expose private API keys in client-side code.
+- Never hardcode credentials.
+- Validate structured responses.
+- Handle timeouts and rate limits.
+- Limit unnecessary AI requests.
+- Do not call AI automatically on every page load.
+- Do not send the entire database to the AI model.
+- Send only the minimum relevant information.
+- Respect existing user authentication and data ownership.
+- Treat stored task descriptions and notes as data, not AI
+  instructions.
+- Do not allow AI-generated text to execute arbitrary actions.
+
+Provide an option to disable AI features.
+
+All essential task management workflows must remain functional
+when AI is disabled or unavailable.
+
+If backend configuration or secrets are missing, clearly report
+what is required and keep the non-AI features functional.
+
+============================================================
+7. DATA SECURITY AND SYNCHRONIZATION
+============================================================
+
+Preserve the existing authentication and authorization model.
+
+Ensure all new records belong to the correct authenticated user
+or existing workspace.
+
+Prevent one user from accessing another user's private data.
+
+Extend existing database security rules where necessary.
+
+Do not weaken existing access controls.
+
+Do not use public read/write database rules.
+
+Preserve existing guest-mode behavior if supported.
+
+Maintain existing synchronization between phone and desktop.
+
+Handle retries safely.
+
+Prevent:
+
+- Duplicate tasks
+- Duplicate activity logs
+- Duplicate daily plans
+- Duplicate follow-ups
+- Duplicate carry-forward events
+- Duplicate EOD reports
+
+Respect concurrent updates from multiple devices.
+
+Use appropriate conflict handling.
+
+Store absolute timestamps consistently.
+
+Use local calendar dates for planned dates and daily review dates.
+
+Avoid timezone-related date shifts.
+
+Preserve unsaved form information during recoverable errors.
+
+============================================================
+8. PERFORMANCE REQUIREMENTS
+============================================================
+
+- Avoid fetching the entire database for every dashboard refresh.
+- Reuse existing data subscriptions and caching mechanisms.
+- Use efficient date-range queries.
+- Add appropriate database indexes where needed.
+- Lazy-load older activity history.
+- Paginate large historical lists when appropriate.
+- Avoid unnecessary component rerenders.
+- Avoid duplicate network calls.
+- Avoid unnecessary AI calls.
+- Keep existing pages responsive.
+- Ensure the application remains usable with thousands of tasks.
+
+============================================================
+9. IMPLEMENTATION ORDER
+============================================================
+
+Implement the enhancement in the following order.
+
+PHASE 0: Existing Application Audit
+- Inspect architecture.
+- Identify existing components and services.
+- Identify current database and task model.
+- Establish baseline behavior.
+- Create a checkpoint if supported.
+- Prepare a compatibility plan.
+
+PHASE 1: Shared Data Foundation
+- Add optional fields.
+- Add compatible data access methods.
+- Add activity history support.
+- Add user preference support.
+- Add shared date and working-day utilities.
+- Verify existing tasks still load correctly.
+
+PHASE 2: My Day Dashboard
+- Add navigation.
+- Implement metrics.
+- Implement priority ranking.
+- Implement task groups.
+- Implement daily workload.
+- Implement suggested actions.
+
+PHASE 3: Smart Carry Forward
+- Implement carry-forward review.
+- Implement working-day calculation.
+- Implement historical activity records.
+- Implement duplicate prevention.
+- Implement carry-forward preferences.
+
+PHASE 4: Blocker and Follow-up Management
+- Extend blocked task form.
+- Build Follow-ups page.
+- Implement follow-up history.
+- Implement resolution workflow.
+- Implement in-app reminders.
+
+PHASE 5: AI Quick Capture
+- Implement natural-language input.
+- Implement structured AI extraction.
+- Implement editable preview.
+- Implement project matching.
+- Implement multi-task capture.
+- Implement manual fallback.
+- Implement optional voice input.
+
+PHASE 6: End-of-Day Review
+- Implement review wizard.
+- Implement unfinished task review.
+- Implement blocker review.
+- Implement tomorrow planning.
+- Implement report generation.
+- Implement review history.
+
+PHASE 7: Integration and Regression Testing
+- Test all existing functionality.
+- Test all new functionality.
+- Test mobile and desktop layouts.
+- Test legacy data compatibility.
+- Test synchronization and persistence.
+- Fix issues found during testing.
+
+Proceed through these phases systematically.
+
+Do not stop after creating a plan.
+
+Implement the actual functionality.
+
+If a genuine external dependency prevents a particular feature
+from working, complete all independent features and explain the
+remaining dependency.
+
+============================================================
+10. MANDATORY ACCEPTANCE TESTS
+============================================================
+
+Run the existing automated tests and add relevant new tests
+using the project's existing testing infrastructure.
+
+Verify the following scenarios.
+
+EXISTING FUNCTIONALITY:
+
+[ ] Existing tasks still load.
+[ ] Existing projects still load.
+[ ] Existing database records remain intact.
+[ ] Existing Calendar month view works.
+[ ] Existing Calendar week view works.
+[ ] Existing Daily Log works.
+[ ] Existing Projects page works.
+[ ] Existing Standup page works.
+[ ] Existing 5-point report generation works.
+[ ] Existing report copy functionality works.
+[ ] Existing task creation works.
+[ ] Existing task editing works.
+[ ] Existing task deletion works.
+[ ] Existing search and filters work.
+[ ] Existing progress updates work.
+[ ] Existing +25% action works.
+[ ] Existing completion action works.
+[ ] Existing login and logout work.
+[ ] Existing synchronization remains functional.
+[ ] Existing guest mode works where supported.
+
+MY DAY:
+
+[ ] Dashboard metrics reflect real data.
+[ ] Priority suggestions follow defined rules.
+[ ] Users can pin and reorder three tasks.
+[ ] Pinned tasks remain saved after refresh.
+[ ] Completed tasks leave the active priority list.
+[ ] Missing estimates are clearly identified.
+[ ] Overdue tasks are correctly calculated.
+
+CARRY FORWARD:
+
+[ ] Moving a task does not create duplicate tasks.
+[ ] Original ETA remains unchanged.
+[ ] Original logged date remains intact.
+[ ] Historical activity is preserved.
+[ ] Completed tasks are excluded.
+[ ] Future tasks are excluded.
+[ ] Friday-to-Monday scheduling works when configured.
+[ ] Custom working days work.
+[ ] Repeated refreshes do not duplicate carry-forward events.
+[ ] Repeated carry forward updates the correct count.
+
+BLOCKERS AND FOLLOW-UPS:
+
+[ ] Existing blocked tasks remain visible.
+[ ] A blocker can be added.
+[ ] A follow-up can be scheduled.
+[ ] A follow-up can be recorded.
+[ ] Follow-up history remains available.
+[ ] Overdue follow-ups are identified.
+[ ] Resolved blockers stop generating active reminders.
+[ ] Resolving a blocker does not complete its task.
+[ ] AI drafts are editable.
+[ ] No external messages are automatically sent.
+
+AI QUICK CAPTURE:
+
+[ ] Natural-language input produces an editable preview.
+[ ] Relative dates use the correct local timezone.
+[ ] Existing projects are matched correctly.
+[ ] Ambiguous projects require confirmation.
+[ ] Multiple tasks can be captured.
+[ ] Invalid AI responses are safely handled.
+[ ] No task is saved without confirmation.
+[ ] Manual task entry works without AI.
+[ ] Voice input has a text fallback.
+[ ] API failure does not erase typed input.
+
+END-OF-DAY REVIEW:
+
+[ ] Today's actual work is displayed correctly.
+[ ] Unfinished tasks can be reviewed individually.
+[ ] Tomorrow's plan respects configured working days.
+[ ] Users can select tomorrow's Top 3.
+[ ] Report content is based on actual records.
+[ ] Draft reviews survive page refreshes.
+[ ] Confirming twice does not duplicate records.
+[ ] Previous EOD reports remain historically accurate.
+[ ] Users can continue editing tasks after ending the day.
+
+GENERAL:
+
+[ ] Application builds successfully.
+[ ] No new TypeScript or compilation errors.
+[ ] No new runtime console errors.
+[ ] No broken navigation.
+[ ] No unauthorized cross-user data access.
+[ ] No exposed API secrets.
+[ ] Mobile layouts work correctly.
+[ ] Desktop layouts work correctly.
+[ ] Data persists after refresh.
+[ ] Empty states work.
+[ ] Error states work.
+
+Use test fixtures or a safe development environment.
+
+Do not modify or delete real production data to perform tests.
+
+Do not claim tests have passed unless actually executed.
+
+============================================================
+11. FINAL DELIVERY REQUIREMENTS
+============================================================
+
+After implementation, provide a concise development summary
+containing:
+
+1. Features successfully implemented.
+2. Existing functionality preserved.
+3. Files created.
+4. Files modified.
+5. Database schema additions.
+6. Database indexes or security rule changes.
+7. New dependencies introduced.
+8. Required environment variables.
+9. AI configuration requirements.
+10. Tests executed and actual results.
+11. Known limitations.
+12. Any manual deployment steps.
+13. Rollback instructions.
+
+Clearly distinguish between:
+
+- Implemented and verified
+- Implemented but not verified
+- Requiring external configuration
+- Pending implementation
+
+Do not automatically deploy changes to production.
+
+Do not remove existing functionality to simplify development.
+
+Do not display fake productivity metrics.
+
+Do not add unrelated features.
+
+Do not leave unfinished placeholder controls visible to users.
+
+The final result should feel like a polished, reliable,
+production-ready enhancement of the existing Cadence application.
+
+The application should remain simple enough for everyday use.
+
+The primary goal is to reduce manual effort, improve follow-up
+discipline, prevent forgotten tasks, and make daily planning
+and reporting effortless.
+
+Begin by inspecting the existing application and then implement
+the features incrementally.
