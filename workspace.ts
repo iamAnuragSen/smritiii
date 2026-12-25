@@ -198,7 +198,7 @@ workspace.get(
       account = await users.findOne({ _id: inserted.insertedId });
     }
     await login(req, res, account!._id);
-    res.send('<script>window.close()</script>Signed in. Close this window.');
+    res.redirect('/');
   }),
 );
 

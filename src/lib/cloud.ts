@@ -68,12 +68,8 @@ export async function signOutUser() {
   publish(null);
 }
 export async function signInWithGoogle() {
-  const popup = window.open(API_URL + '/google', 'google', 'width=500,height=650');
-  if (!popup) throw new Error('Allow popups to sign in with Google.');
-  while (!popup.closed) await new Promise((resolve) => setTimeout(resolve, 500));
-  const user = await request<AppUser | null>('/session');
-  if (!user) throw new Error('Google sign-in was cancelled or unavailable.');
-  publish(user);
+  window.location.assign(API_URL + '/google');
+  await new Promise(() => {}); // Wait for browser navigation.
 }
 function formatError(error: unknown, fallback: string) {
   return error instanceof Error ? error : new Error(fallback);
