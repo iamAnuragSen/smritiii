@@ -368,44 +368,19 @@ function WorkspaceApp() {
     [dailyReviews, todayIso]
   );
 
-  // Activity logger (idempotent via deterministic or unique operationId)
+  // Activity history disabled to keep storage lean (only latest task state is stored in entries)
   const recordActivity = useCallback(
     async (
-      taskId: string,
-      eventType: ActivityEventType,
-      opts: {
+      _taskId: string,
+      _eventType: ActivityEventType,
+      _opts: {
         previousValue?: string;
         newValue?: string;
         note?: string;
         operationId?: string;
       } = {}
-    ) => {
-      const opId = opts.operationId || `${eventType}_${taskId}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-      const safeOp = opId.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 120);
-      const act: TaskActivity = {
-        id: safeOp,
-        taskId,
-        ownerId: user?.uid || 'local',
-        eventType,
-        previousValue: opts.previousValue?.slice(0, 240),
-        newValue: opts.newValue?.slice(0, 240),
-        note: opts.note?.slice(0, 600),
-        activityDate: todayIso,
-        operationId: safeOp,
-        createdAt: Date.now(),
-      };
-      if (user) {
-        await createCloudActivity(user.uid, act);
-      } else {
-        setLocalActivities((prev) => {
-          if (prev.some((a) => a.operationId === safeOp)) return prev;
-          const next = [act, ...prev];
-          saveLocalActivities(next);
-          return next;
-        });
-      }
-    },
-    [user, todayIso]
+    ) => {},
+    []
   );
 
   // Automatic carry-forward when explicitly configured to 'auto'

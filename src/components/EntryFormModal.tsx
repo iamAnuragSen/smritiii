@@ -812,55 +812,6 @@ export function EntryFormModal({
               )}
             </div>
 
-            {/* Expandable Activity History Timeline (Edit mode only) */}
-            {editingEntry && (
-              <div className="overflow-hidden rounded-lg border border-edge">
-                <button
-                  type="button"
-                  onClick={() => setShowHistory((v) => !v)}
-                  className="flex w-full items-center justify-between bg-tint px-3.5 py-2.5 text-left text-xs font-semibold text-label hover:bg-tint"
-                >
-                  <span className="flex items-center gap-1.5">
-                    <History className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
-                    Activity History ({sortedHistory.length})
-                  </span>
-                  {showHistory ? (
-                    <ChevronDown className="h-4 w-4 text-secondary" aria-hidden="true" />
-                  ) : (
-                    <ChevronRight className="h-4 w-4 text-secondary" aria-hidden="true" />
-                  )}
-                </button>
-                {showHistory && (
-                  <div className="max-h-48 divide-y divide-divider overflow-y-auto border-t border-edge bg-surface px-3.5">
-                    {sortedHistory.length === 0 ? (
-                      <p className="py-3 text-xs text-secondary">
-                        No activity events recorded yet for this task.
-                      </p>
-                    ) : (
-                      sortedHistory.map((item) => (
-                        <div key={item.id} className="py-2.5 text-xs">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-medium text-label">
-                              {EVENT_LABELS[item.eventType] || item.eventType}
-                            </span>
-                            <span className="font-mono text-[10px] text-secondary tabular-nums">
-                              {formatDateTimeLabel(new Date(item.createdAt).toISOString())}
-                            </span>
-                          </div>
-                          {(item.previousValue || item.newValue) && (
-                            <p className="mt-0.5 text-label">
-                              {item.previousValue ? `${item.previousValue} → ` : ''}
-                              {item.newValue || ''}
-                            </p>
-                          )}
-                          {item.note && <p className="mt-0.5 text-secondary">{item.note}</p>}
-                        </div>
-                      ))
-                    )}
-                  </div>
-                )}
-              </div>
-            )}
           </div>
 
           <div className="flex items-center justify-end gap-2.5 border-t border-edge bg-tint px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
