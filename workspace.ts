@@ -158,18 +158,16 @@ workspace.post(
     res.json(await login(req, res, account._id));
   }),
 );
-workspace.get(
-  '/google',
-  route(async (_req, res) => {
-    if (!googleEnabled)
-      return res
-        .status(400)
-        .send('Google login is not configured. Close this window and use email.');
-    const state = random();
-    res.cookie('oauth', state, { ...cookies, maxAge: 600000 });
-    res.redirect(google.generateAuthUrl({ scope: ['openid', 'email', 'profile'], state }));
-  }),
-);
+workspace.get('/google', (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  if (!googleEnabled)
+    return res
+      .status(400)
+      .send('Google login is not configured. Close this window and use email.');
+  const state = random();
+  res.cookie('oauth', state, { ...cookies, maxAge: 600000 });
+  res.redirect(google.generateAuthUrl({ scope: ['openid', 'email', 'profile'], state }));
+});
 workspace.get(
   '/callback',
   route(async (req, res) => {
