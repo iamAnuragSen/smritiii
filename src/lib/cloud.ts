@@ -357,10 +357,8 @@ export async function patchCloudEntryFields(
   entryId: string,
   patch: Record<string, unknown>,
 ): Promise<void> {
-  const rec = await findRecordByDocId('entries', userId, entryId);
-  if (!rec) return;
   try {
-    await collection('entries', userId).update(rec.docId, stripUndefined(patch));
+    await collection('entries', userId).update(entryId, stripUndefined(patch));
   } catch (err) {
     throw formatError(err, 'Failed to update entry fields.');
   }
@@ -373,8 +371,6 @@ export async function quickUpdateCloudProgress(
   nextStatus: EntryStatus,
   todayIso?: string,
 ): Promise<void> {
-  const rec = await findRecordByDocId('entries', userId, existingEntry.id);
-  if (!rec) return;
   const clamped = Math.max(0, Math.min(100, Math.round(nextProgress)));
   const alignedStatus: EntryStatus =
     clamped === 100 ? 'completed' : nextStatus === 'completed' ? 'in_progress' : nextStatus;
@@ -388,7 +384,7 @@ export async function quickUpdateCloudProgress(
     extra.completedDate = '';
   }
   try {
-    await collection('entries', userId).update(rec.docId, {
+    await collection('entries', userId).update(existingEntry.id, {
       progress: alignedStatus === 'completed' ? 100 : clamped,
       status: alignedStatus,
       ...extra,

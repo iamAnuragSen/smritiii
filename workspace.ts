@@ -186,11 +186,19 @@ workspace.get(
     ).getPayload();
     if (!profile?.email_verified || !profile.email) return res.sendStatus(403);
     const email = profile.email.toLowerCase();
-    const account = await users.findOneAndUpdate(
-      { googleId: profile.sub },
-      { $setOnInsert: { email, displayName: profile.name || email } },
-      { upsert: true, returnDocument: 'after' },
-    );
+    let account = await users.findOne({ $or: [{ googleId: profile.sub }, { email }] });
+    if (account) {
+      if (!account.googleId) {
+        await users.updateOne({ _id: account._id }, { $set: { googleId: profile.sub } });
+      }
+    } else {
+      const inserted = await users.insertOne({
+        googleId: profile.sub,
+        email,
+        displayName: (profile.name || email.split('@')[0]).slice(0, 80),
+      });
+      account = await users.findOne({ _id: inserted.insertedId });
+    }
     await login(req, res, account!._id);
     res.send('<script>window.close()</script>Signed in. Close this window.');
   }),

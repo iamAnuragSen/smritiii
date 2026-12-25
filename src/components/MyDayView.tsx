@@ -364,9 +364,16 @@ export function MyDayView({
             <>
               <button
                 type="button"
-                onClick={() =>
-                  onQuickProgress(entry, Math.min(100, entry.progress + 25), entry.progress + 25 >= 100 ? 'completed' : entry.status)
-                }
+                onClick={() => {
+                  const nextProg = Math.min(100, entry.progress + 25);
+                  const nextStat =
+                    nextProg >= 100
+                      ? 'completed'
+                      : entry.status === 'planned'
+                        ? 'in_progress'
+                        : entry.status;
+                  onQuickProgress(entry, nextProg, nextStat);
+                }}
                 className="h-8 rounded-md border border-edge bg-surface px-2 font-mono text-[11px] font-medium text-label hover:bg-tint"
                 title="Increment progress by 25%"
               >

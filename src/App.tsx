@@ -639,7 +639,28 @@ function WorkspaceApp() {
     const alignedProgress = alignedStatus === 'completed' ? 100 : clamped;
 
     if (user) {
-      await quickUpdateCloudProgress(user.uid, entry, alignedProgress, alignedStatus, todayIso);
+      const prevEntries = cloudEntries;
+      setCloudEntries((prev) =>
+        prev.map((item) =>
+          item.id === entry.id
+            ? {
+                ...item,
+                progress: alignedProgress,
+                status: alignedStatus,
+                completedAt: alignedStatus === 'completed' ? Date.now() : null,
+                completedDate: alignedStatus === 'completed' ? todayIso : undefined,
+                updatedAt: Date.now(),
+              }
+            : item
+        )
+      );
+      try {
+        await quickUpdateCloudProgress(user.uid, entry, alignedProgress, alignedStatus, todayIso);
+      } catch (err) {
+        setCloudEntries(prevEntries);
+        setCloudError(err instanceof Error ? err.message : 'Failed to sync progress update.');
+        return;
+      }
     } else {
       setLocalEntries((prev) => {
         const next = prev.map((item) =>
